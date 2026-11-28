@@ -7523,6 +7523,7 @@ nnoremap <leader>qq         :SaveAndClose<cr>
 nnoremap <leader>qa         :CloseAllBuffers<cr>
 nnoremap <leader>qb         :CloseBufferWindow<cr>
 nnoremap <leader><bs>       :CloseBuffer<cr>
+xnoremap <leader><bs>  <Esc>:CloseBuffer<cr>
 nnoremap <leader>QQ         :CloseBufferForce<cr>
 nnoremap <leader>qw         :CloseWindow<cr>
 nnoremap <leader>qo         :CloseOtherWindows<cr>
