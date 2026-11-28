@@ -4263,6 +4263,11 @@ set previewheight=40
 
 " FILETYPE SPECIFIC SETTINGS {{{
 
+augroup is_keyword_bash
+    autocmd!
+    autocmd FileType bash setlocal iskeyword-=$
+augroup END
+
 
 augroup SET_FILETYPE
     au!
