@@ -4428,6 +4428,11 @@ function! FixHighlighting()
 endfunction
 command! FixHighlighting :call FixHighlighting() " Overwrite some highlight group definitions
 
+function! FixHighlightingWithBufferReload()
+    edit " reload buffer (syncs treesitter after external edits)
+endfunction
+command! FixHighlightingWithBufferReload :call FixHighlightingWithBufferReload()
+
 
 highlight PokemonPikachu ctermfg=233 ctermbg=184
 match PokemonPikachu /pikachu/
@@ -7253,8 +7258,9 @@ function! ClearScreenAndModes()
     FixHighlighting
     silent! unmap <cr>
 endfunction
-nnoremap <silent> <bs> :ClearScreenAndModes<cr> :<c-c>
-xmap     <silent> <bs> <bs>gv
+nnoremap <silent>  <bs> :ClearScreenAndModes<cr> :<c-c>
+xmap     <silent>  <bs> <bs>gv
+nnoremap <silent> g<bs> :FixHighlightingWithBufferReload<cr>
 
 " toggle quickfix or location list
 nnoremap <silent> <leader>tq :call ToggleList("Quickfix List", 'c')<cr>
