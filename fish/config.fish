@@ -256,3 +256,7 @@ if status --is-interactive; and status --is-login; and just_booted; and not in_X
     sleep 1; fix_network_if_offline; and pull_dotfiles_etc
 end
 
+
+if test -f '/usr/share/doc/git-extras/git-extras.fish'
+    source '/usr/share/doc/git-extras/git-extras.fish'
+end
