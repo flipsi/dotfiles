@@ -893,7 +893,7 @@ mode "$launch" {
 ## start a terminal
 set $terminal Open a terminal: (a) alacritty (u) urxvt (k) konsole (i) kitty (x) xfce-terminal (g) gnome-terminal (r) cool-retro-term (t) terminology
 mode "$terminal" {
-    bindsym a       exec --no-startup-id "alacritty --command tmux -2 new-session -A -s main"; mode "default"
+    bindsym a       exec --no-startup-id "alacritty --command tmux -2 new-session -A -s agents"; mode "default"
     bindsym Shift+a exec --no-startup-id "alacritty"; mode "default"
     bindsym u       exec --no-startup-id "urxvt -e tmux -2 new-session -A -s main"; mode "default"
     bindsym Shift+u exec --no-startup-id "urxvt"; mode "default"
@@ -1016,6 +1016,7 @@ assign [class="(?i)chromium"]                                                   
 assign [class="(?i)google-chrome"]                                                                  Chrome
 assign [class="(?i)filezilla"]                                                                      Filezilla
 assign [class="(?i)firefox"]                                                                        Firefox
+assign [class="(?i)Claude"]                                                                         Claude
 assign [class="(?i)jetbrains-idea"]                                                                 IntelliJ
 assign [class="com-intellij-updater-Runner"]                                                        IntelliJ
 assign [class="(?i)jetbrains-phpstorm"]                                                             PhpStorm
@@ -1039,6 +1040,7 @@ assign [class="(?i)signal"]                                                     
 assign [class="(?i)zathura"]                                                                        PDF
 assign [class="(?i)telegram"]                                                                       Telegram
 assign [class="(?i)alacritty"]                                                                      Terminal
+for_window [class="(?i)alacritty" title="(?i).*agents"] move to workspace                           Agents
 for_window [class="(?i)alacritty" title="Output"] move to workspace                                 Output
 for_window [title="portal - jvm"] move to workspace                                                 Portal
 assign [class="(?i)Postman"]                                                                        Postman
@@ -1070,8 +1072,10 @@ set $SECONDARY_OUTPUT eDP-1
 set $SECONDARY_OUTPUT HDMI-1
 set $TERNARY_OUTPUT DP-3
 for_window [class="(?i)alacritty"]                                              move workspace to output $PRIMARY_OUTPUT
+for_window [class="(?i)alacritty" title="(?i).*agents"]                         move workspace to output $TERNARY_OUTPUT
 for_window [class="(?i)alacritty" title="Output"]                               move workspace to output $SECONDARY_OUTPUT
 for_window [class="(?i)alacritty" title="Output"]                               move workspace to output $TERNARY_OUTPUT
+for_window [class="(?i)Claude"]                                                 move workspace to output $TERNARY_OUTPUT
 for_window [title="portal - jvm"]                                               move workspace to output $SECONDARY_OUTPUT
 for_window [title="portal - jvm"]                                               move workspace to output $TERNARY_OUTPUT
 for_window [class="(?i)cool-retro-term"]                                        move workspace to output $PRIMARY_OUTPUT
