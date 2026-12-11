@@ -42,6 +42,19 @@ libreoffice_default = [
   { command = "libreoffice", fork = true, silent = true }
 ]
 
+web_default = [
+  { command = "nvim" },
+  { command = "brave", fork = true, silent = true },
+  { command = "vivaldi", fork = true, silent = true },
+  { command = "chromium", fork = true, silent = true },
+  { command = "firefox", fork = true, silent = true },
+  { command = "lynx" },
+  { command = "qutebrowser", fork = true, silent = true },
+  { command = "micro" },
+  { command = "gedit", fork = true, silent = true },
+  { command = "bat", args = [ "--paging=always", ] },
+]
+
 [extension]
 
 ## image formats
@@ -147,7 +160,12 @@ go.inherit = "text_default"
 h.inherit = "text_default"
 hpp.inherit = "text_default"
 hs.inherit = "text_default"
-html.inherit = "text_default"
+htm.inherit = "web_default"
+HTM.inherit = "web_default"
+html.inherit = "web_default"
+HTML.inherit = "web_default"
+xhtml.inherit = "web_default"
+XHTML.inherit = "web_default"
 ini.inherit = "text_default"
 java.inherit = "text_default"
 js.inherit = "text_default"
@@ -281,6 +299,10 @@ torrent.app_list = [{ command = "transmission-gtk" }]
 # application/octet-stream
 [mimetype.application.subtype.octet-stream]
 inherit = "video_default"
+
+# text/html
+[mimetype.text.subtype.html]
+inherit = "web_default"
 
 # text/*
 [mimetype.text]
