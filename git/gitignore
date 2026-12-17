@@ -38,3 +38,5 @@ sftp-config.json
 # misc
 .ignore
 nohup.out
+
+**/.claude/settings.local.json
