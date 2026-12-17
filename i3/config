@@ -954,7 +954,7 @@ mode "$goto" {
   bindsym $mod+u    exec --no-startup-id "$HOME/.i3/bin/i3-swap-workspaces.sh Outlook"; mode "default"
   # bindsym e         [class="(?i)microsoft teams - preview"] focus; mode "default"
   # bindsym e         [class="(?i)chrom" instance="crx_cifhbcnohmdccbgoicgdjpfamggdegmo"] focus; mode "default"
-  bindsym e         [class="(?i)brave" instance="crx_ompifgpmddkgmclendfeacglnodjjndh"] focus; mode "default"
+  bindsym e         [class="(?i)brave" instance="brave-ompifgpmddkgmclendfeacglnodjjndh-Default"] focus; mode "default"
   # bindsym e         [class="FFPWA-01KPEJVWCGC7RW8NAHDFSF71R0"] focus; mode "default"
   bindsym $mod+e    exec --no-startup-id "$HOME/.i3/bin/i3-swap-workspaces.sh Teams"; mode "default" # FIXME
   # cancel
@@ -1049,10 +1049,10 @@ assign [class="(?i)gnome-terminal"]                                             
 assign [class="(?i)urxvt"]                                                                          Terminal
 assign [class="(?i)neovide"]                                                                        Neovide
 for_window [class="(?i)outlook-for-linux"] move to workspace                                        Outlook
-for_window [class="(?i)microsoft teams"] move to workspace                                          Teams
-for_window [class="(?i)chrom" instance="crx_cifhbcnohmdccbgoicgdjpfamggdegmo"]  move to workspace   Teams
-for_window [class="(?i)brave" instance="crx_ompifgpmddkgmclendfeacglnodjjndh"]  move to workspace   Teams
-for_window [class="FFPWA-01KPEJVWCGC7RW8NAHDFSF71R0"]                           move to workspace   Teams
+for_window [class="(?i)microsoft teams"] move to workspace                                                  Teams
+for_window [class="FFPWA-01KPEJVWCGC7RW8NAHDFSF71R0"] move to workspace                                     Teams
+for_window [class="(?i)chrom" instance="crx_cifhbcnohmdccbgoicgdjpfamggdegmo"]  move to workspace           Teams
+for_window [class="(?i)brave" instance="brave-ompifgpmddkgmclendfeacglnodjjndh-Default"] move to workspace  Teams
 assign [class="code-oss"]                                                                           VS Code
 assign [class="(?i)pale moon"]                                                                      Web
 assign [class="(?i)qutebrowser"]                                                                    Web
