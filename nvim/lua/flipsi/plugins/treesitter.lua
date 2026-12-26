@@ -10,6 +10,7 @@ require'nvim-treesitter.configs'.setup {
     'go',
     'help',
     'html',
+    'kotlin',
     'lua',
     'markdown',
     'python',
